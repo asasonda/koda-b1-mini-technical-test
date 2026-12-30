@@ -9,6 +9,5 @@ public abstract class Employee {
     public Employee(String employeeName) {
         this.employeeName = employeeName;
     }
-
     public abstract long calculateSalary();
 }

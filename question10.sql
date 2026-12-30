@@ -17,10 +17,6 @@ from best_selling bss
 WHERE bss.total_sold = (
     SELECT MAX(bsss.total_sold)
     from best_selling bsss
-    WHERE bsss.category = 'Accessories'
-) or bss.total_sold = (
-    SELECT MAX(bssi.total_sold)
-    from best_selling bssi
-    WHERE bssi.category = 'Electronics'
+    WHERE bsss.category = bss.category
 )
 ORDER BY bss.total_sold desc

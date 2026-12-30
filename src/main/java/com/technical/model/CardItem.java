@@ -5,11 +5,11 @@ package com.technical.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public abstract class CardItem {
     private Product product;
     private int quantity;
-    public List<CardItem> cardItems = new ArrayList<>();
 
     public CardItem(Product product, int quantity) {
         if(quantity < 0){

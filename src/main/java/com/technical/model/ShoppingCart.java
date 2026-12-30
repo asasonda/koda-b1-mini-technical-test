@@ -4,10 +4,11 @@
 package com.technical.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ShoppingCart extends CardItem {
+public class ShoppingCart extends CardItem{
     private long totalPrice;
 
     public ShoppingCart(Product product, int quantity, long totalPrice){
@@ -17,7 +18,8 @@ public class ShoppingCart extends CardItem {
 
     @Override
     public boolean addItem(Product product, int quantity){
-        cardItems.add(product, quantity);
+        Map<long, int> cardItem = new HashMap<>();
+        cardItem.put(product.getId(), quantity);
         totalPrice = product.getPrice() * quantity;
         return true;
     }

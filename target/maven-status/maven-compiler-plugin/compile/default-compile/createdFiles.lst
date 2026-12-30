@@ -1,7 +1,11 @@
 com\technical\model\ContractEmployee.class
 com\technical\service\PayrollService.class
+com\technical\model\Inventory.class
 com\technical\model\OrderLine.class
 com\technical\model\PermanentEmployee.class
+com\technical\App.class
+com\technical\model\BankAccount.class
+com\technical\model\CardItem.class
 com\technical\model\Product.class
+com\technical\model\ShoppingCart.class
 com\technical\model\Employee.class
-com\technical\model\Product2.class

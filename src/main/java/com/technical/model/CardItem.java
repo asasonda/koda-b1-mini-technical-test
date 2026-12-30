@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public abstract class CardItem {
+public class CardItem {
     private Product product;
     private int quantity;
 
@@ -19,5 +19,11 @@ public abstract class CardItem {
         this.quantity = quantity;
     }
 
-    public abstract boolean addItem(Product product, int quantity);
+    public void increaseQuantity(int quantity){
+        this.quantity += quantity;
+    }
+
+    public long getSubTotal(){
+        return product.getPrice() * quantity;
+    }
 }

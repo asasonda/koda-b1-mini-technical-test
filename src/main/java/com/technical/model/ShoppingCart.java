@@ -8,23 +8,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ShoppingCart extends CardItem{
-    private long totalPrice;
+public class ShoppingCart {
+    
+    private Map<Long, CardItem> items = new HashMap<>();
 
-    public ShoppingCart(Product product, int quantity, long totalPrice){
-        super(product, quantity);
-        this.totalPrice = totalPrice;
+    public void addItem(Product product, int quantity){
+        if(quantity <= 0){
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
+
+        if(items.containsKey(product.getId())){
+            items.get(product.getId()).increaseQuantity(quantity);
+        }
+        else{
+            items.put(product.getId(), new CardItem(product, quantity));
+        }
+        
     }
 
-    @Override
-    public boolean addItem(Product product, int quantity){
-        Map<long, int> cardItem = new HashMap<>();
-        cardItem.put(product.getId(), quantity);
-        totalPrice = product.getPrice() * quantity;
-        return true;
+    public void removeItem(long productId){
+        items.remove(productId);
     }
 
     public long getTotalPrice(){
-        return totalPrice;
+        return items.values().stream().mapToLong(CardItem::getSubTotal).sum();
     }
 }
